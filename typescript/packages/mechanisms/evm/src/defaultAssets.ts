@@ -65,6 +65,15 @@ export const DEFAULT_ASSETS: DefaultAssetTable<ExactDefaultAssetInfo> = {
       symbol: "USDC",
     },
   ], // Ethereum mainnet USDC
+  "eip155:11155111": [
+    {
+      asset: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Ethereum Sepolia USDC
   "eip155:43114": [
     {
       asset: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
@@ -74,6 +83,15 @@ export const DEFAULT_ASSETS: DefaultAssetTable<ExactDefaultAssetInfo> = {
       symbol: "USDC",
     },
   ], // Avalanche C-Chain USDC
+  "eip155:43113": [
+    {
+      asset: "0x5425890298aed601595a70AB815c96711a31Bc65",
+      name: "USD Coin",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Avalanche Fuji USDC
   "eip155:4326": [
     {
       asset: "0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7",
@@ -130,6 +148,15 @@ export const DEFAULT_ASSETS: DefaultAssetTable<ExactDefaultAssetInfo> = {
       symbol: "USDC",
     },
   ], // Polygon mainnet USDC
+  "eip155:80002": [
+    {
+      asset: "0x41E94Eb019C0762f9Bfcf9Fb1E58725BfB0e7582",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Polygon Amoy USDC
   "eip155:42161": [
     {
       asset: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
@@ -378,6 +405,87 @@ export const DEFAULT_ASSETS: DefaultAssetTable<ExactDefaultAssetInfo> = {
       symbol: "USDC",
     },
   ], // World Chain Sepolia USDC
+  "eip155:10": [
+    {
+      asset: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      name: "USD Coin",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // OP Mainnet USDC
+  "eip155:11155420": [
+    {
+      asset: "0x5fd84259d66Cd46123540766Be93DFE6D43130D7",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // OP Sepolia USDC
+  "eip155:130": [
+    {
+      asset: "0x078D782b760474a361dDA0AF3839290b0EF57AD6",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Unichain USDC
+  "eip155:146": [
+    {
+      asset: "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Sonic USDC
+  "eip155:999": [
+    {
+      asset: "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // HyperEVM USDC
+  "eip155:57073": [
+    {
+      asset: "0x2D270e6886d130D724215A266106e6832161EAEd",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Ink USDC
+  "eip155:59144": [
+    {
+      asset: "0x176211869cA2b568f2A7D4EE941E073a821EE1ff",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Linea USDC
+  "eip155:81224": [
+    {
+      asset: "0xd996633a415985DBd7D6D12f4A4343E31f5037cf",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Codex USDC
+  "eip155:98866": [
+    {
+      asset: "0x222365EF19F7947e5484218551B56bb3965Aa7aF",
+      name: "USDC",
+      version: "2",
+      decimals: 6,
+      symbol: "USDC",
+    },
+  ], // Plume USDC
 };
 
 /**
