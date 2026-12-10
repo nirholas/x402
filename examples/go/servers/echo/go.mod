@@ -6,7 +6,7 @@ replace github.com/x402-foundation/x402/go/v2 => ../../../../go
 
 require (
 	github.com/joho/godotenv v1.5.1
-	github.com/labstack/echo/v4 v4.16.2
+	github.com/labstack/echo/v4 v4.16.6
 	github.com/x402-foundation/x402/go/v2 v2.14.0
 )
 
