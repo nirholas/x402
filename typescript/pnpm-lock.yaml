@@ -13,6 +13,7 @@ overrides:
   bigint-buffer: npm:@trufflesuite/bigint-buffer@1.1.10
   bn.js@<4.12.3: 4.12.3
   decode-uri-component@<0.5.1: 0.5.1
+  elliptic: file:vendor/elliptic
   jayson@<5: ^5.1.0
   minimatch@<11.0.8: ^11.0.8
   protobufjs@>=8 <8.8.0: ^8.8.1
@@ -6746,8 +6747,8 @@ packages:
   effect@3.22.6:
     resolution: {integrity: sha512-9BPRUonaI5QXfm7Ce64XuNtLGuCnOnc/1WtNohCArIPm2MWI9B4X7H4rbcF1hGxRb7pC0l9+7qoftkOfW0zfeg==}
 
-  elliptic@6.6.1:
-    resolution: {integrity: sha512-RaddvvMatK2LJHqFJ+YA4WysVN5Ita9E35botqIYspQ4TkRAlCicdzKOjlyv/1Za5RyTNn7di//eEV0uTAfe3g==}
+  elliptic@file:vendor/elliptic:
+    resolution: {directory: vendor/elliptic, type: directory}
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -15956,7 +15957,7 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       fast-check: 3.23.2
 
-  elliptic@6.6.1:
+  elliptic@file:vendor/elliptic:
     dependencies:
       bn.js: 4.12.3
       brorand: 1.1.0
@@ -18552,7 +18553,7 @@ snapshots:
 
   secp256k1@5.0.1:
     dependencies:
-      elliptic: 6.6.1
+      elliptic: file:vendor/elliptic
       node-addon-api: 5.1.0
       node-gyp-build: 4.8.4
 

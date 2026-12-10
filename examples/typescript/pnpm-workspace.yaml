@@ -20,6 +20,9 @@ overrides:
   "@metamask/sdk-communication-layer@<0.33.1": 0.33.1
   "bn.js@<4.12.3": 4.12.3
   "decode-uri-component@<0.5.1": 0.5.1
+  # elliptic 6.6.1 is the last upstream release and has no fix (GHSA-848j-6mx2-7j84);
+  # typescript/vendor/elliptic is 6.6.1 with the ECDSA signing fix applied.
+  "elliptic": file:../../typescript/vendor/elliptic
   # jayson 5 drops stream-json and uuid@8 and keeps lib/client/browser used by @solana/web3.js.
   "jayson@<5": ^5.1.0
   "minimatch@<11.0.8": ^11.0.8
