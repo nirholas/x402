@@ -37,6 +37,7 @@ minimumReleaseAge: 4320 # Only install package versions that have been published
 minimumReleaseAgeStrict: true
 allowBuilds:
   '@parcel/watcher': true
+  '@trufflesuite/bigint-buffer': true
   bigint-buffer: true
   bufferutil: true
   esbuild: true

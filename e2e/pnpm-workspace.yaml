@@ -43,6 +43,7 @@ minimumReleaseAgeStrict: false
 allowBuilds:
   '@coinbase/x402': true # Required for /external-proxies/* CDP testing due to post-install script that prints TOS
   '@parcel/watcher': true
+  '@trufflesuite/bigint-buffer': true
   bigint-buffer: true
   bufferutil: true
   esbuild: true
