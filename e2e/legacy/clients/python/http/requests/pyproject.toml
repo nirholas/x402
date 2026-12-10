@@ -2,7 +2,7 @@
 name = "x402-requests-e2e"
 version = "0.1.0"
 description = "Python requests client for x402 e2e tests"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "requests>=2.31.0",
     "eth-account>=0.8.0",

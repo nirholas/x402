@@ -3,7 +3,7 @@ name = "x402-upfront-fastapi-example"
 version = "0.1.0"
 description = "FastAPI server demonstrating the upfront payment flow on the exact scheme"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["x402", "payment", "protocol", "http", "402", "upfront"]
 dependencies = [
     "x402[fastapi,evm,svm]",

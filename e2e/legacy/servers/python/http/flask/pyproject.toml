@@ -2,7 +2,7 @@
 name = "x402-flask-e2e"
 version = "0.1.0"
 description = "Python Flask server for x402 e2e tests"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "flask>=3.0.0",
     "python-dotenv>=1.0.0",

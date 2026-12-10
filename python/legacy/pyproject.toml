@@ -48,3 +48,6 @@ allow-direct-references = true
 [tool.uv]
 required-version = ">=0.11.0"
 exclude-newer = "3 days"
+# dnspython 2.9 (the release that fixes GHSA dnspython advisories) requires Python 3.11,
+# so the dev lockfile only resolves for 3.11+. The published package still supports 3.10.
+environments = ["python_full_version >= '3.11'"]

@@ -3,7 +3,7 @@ name = "x402-facilitator-example"
 version = "0.1.0"
 description = "Example of an x402 facilitator service in Python"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["x402", "payment", "protocol", "facilitator", "402"]
 dependencies = [
     "x402[fastapi,evm,svm]",
