@@ -12,21 +12,21 @@ const TEST_NETWORK = "eip155:84532";
  *
  * Unlike Express/Fastify (raw percent-encoded `req.path`/`request.url`) and
  * Next (`NextURL.pathname`, which also preserves percent-encoding), Hono's
- * `c.req.path` is produced by Hono's own `getPath()`, which runs
- * `decodeURI()` on the raw request URL *before Hono's router ever tries to
- * match a route*. A path that decodes to contain an ECMAScript
- * LineTerminator (LF, CR, U+2028, U+2029) fails Hono's own route matching —
- * verified below against a bare Hono app with the most permissive possible
- * route (`app.all("*")`, no x402 involved) — so Hono returns 404 and never
- * invokes ANY handler, paid or not, including the x402 payment middleware
- * itself. `requiresPayment()` is never called, so the core-level regex bug
- * that affects Express/Fastify/Next is unreachable through Hono: there is
- * no bypass to fix here, independent of whether `@x402/core`'s regex has
- * the dotAll flag.
+ * `c.req.path` is produced by Hono's own `getPath()`, which decodes the raw
+ * request URL before routing. Older Hono releases (before 4.13.23) then failed
+ * to match a decoded path containing an ECMAScript LineTerminator (LF, CR,
+ * U+2028, U+2029) even against the most permissive route (`app.all("*")`), so
+ * Hono answered 404 and the payment middleware never ran. Current releases
+ * dispatch such a request to the matching handlers, which means the payment
+ * middleware sees the path and `@x402/core`'s route matcher (which compiles
+ * wildcards with the dotAll flag) is the only thing standing between the
+ * request and the paid handler. The tests below pin that: the bare router
+ * dispatches, and with the middleware installed the request is answered 402,
+ * never 200.
  *
  * `app.request()` is Hono's documented way to drive the full fetch handler
- * (including its internal `getPath()` URL parsing) without a real socket —
- * `new Request(url)` preserves percent-encoding exactly as the wire would.
+ * (including its internal `getPath()` URL parsing) without a real socket,
+ * and `new Request(url)` preserves percent-encoding exactly as the wire would.
  */
 describe("hono end-to-end: percent-encoded line terminator under wildcard route", () => {
   it.each([
@@ -34,7 +34,7 @@ describe("hono end-to-end: percent-encoded line terminator under wildcard route"
     ["U+2029 PARAGRAPH SEPARATOR", "/api/premium/report%E2%80%A9"],
     ["LF", "/api/premium/report%0A"],
     ["CR", "/api/premium/report%0D"],
-  ])("bare Hono router 404s on an encoded %s before any handler runs", async (_, path) => {
+  ])("bare Hono router dispatches an encoded %s to the wildcard handler", async (_, path) => {
     const app = new Hono();
     let called = 0;
     app.use("*", async (_c, next) => {
@@ -45,8 +45,8 @@ describe("hono end-to-end: percent-encoded line terminator under wildcard route"
 
     const res = await app.request(path);
 
-    expect(res.status).toBe(404);
-    expect(called).toBe(0);
+    expect(res.status).toBe(200);
+    expect(called).toBe(1);
   });
 
   it("sanity check: the same bare app dispatches a normal path", async () => {
@@ -141,12 +141,12 @@ describe("hono end-to-end: percent-encoded line terminator under wildcard route"
       ["LF", "/api/premium/report%0A"],
       ["CR", "/api/premium/report%0D"],
     ])(
-      "returns 404 for an encoded %s and never calls requiresPayment (no bypass reaches the paid handler)",
+      "returns 402 for an encoded %s and calls requiresPayment (no bypass reaches the paid handler)",
       async (_, path) => {
         const res = await (await buildApp()).request(path);
 
-        expect(res.status).toBe(404);
-        expect(requiresPaymentSpy).not.toHaveBeenCalled();
+        expect(res.status).toBe(402);
+        expect(requiresPaymentSpy).toHaveBeenCalledTimes(1);
       },
     );
 
