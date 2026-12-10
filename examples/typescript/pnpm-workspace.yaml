@@ -13,6 +13,20 @@ packages:
 overrides:
   # GHSA-mrhx-c7xc-m3w5 has no patched zod 3.x.
   zod: ^4.6.6
+  # Transitive advisories whose parents pin a vulnerable release (or a range that
+  # excludes the patched one). Each key matches only the vulnerable versions.
+  "@effect/platform@<0.97.1": 0.97.1
+  "@metamask/sdk@<0.33.1": 0.33.1
+  "@metamask/sdk-communication-layer@<0.33.1": 0.33.1
+  "bn.js@<4.12.3": 4.12.3
+  "decode-uri-component@<0.5.1": 0.5.1
+  # jayson 5 drops stream-json and uuid@8 and keeps lib/client/browser used by @solana/web3.js.
+  "jayson@<5": ^5.1.0
+  "minimatch@<11.0.8": ^11.0.8
+  "protobufjs@>=8 <8.8.0": ^8.8.1
+  "uuid@<11.1.1": ^11.1.1
+  "ws@>=7 <7.5.14": ^7.5.14
+  "ws@>=8 <8.23.0": ^8.23.0
 packageExtensions:
   # @keetanetwork/anchor imports tslib at runtime but does not declare it.
   "@keetanetwork/anchor@*":
