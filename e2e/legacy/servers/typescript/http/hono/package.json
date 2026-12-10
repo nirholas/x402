@@ -10,9 +10,9 @@
     "lint:check": "eslint . --ext .ts"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.15",
+    "@hono/node-server": "^2.1.11",
     "dotenv": "^16.4.7",
-    "hono": "^4.13.7",
+    "hono": "^4.13.23",
     "x402-hono": "workspace:*"
   },
   "devDependencies": {
