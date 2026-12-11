@@ -1,0 +1,1 @@
+Development, example and e2e lockfiles no longer install `ecdsa` (GHSA-wj6h-64fc-37mp, no fixed release): they resolve `cose`, a PyCardano dependency, to the copy in `python/vendor/cose`, which runs ECDSA on `cryptography`. The `cardano` extra now lists `cose` so this source applies; installs from PyPI are unchanged.

@@ -735,18 +735,21 @@ wheels = [
 
 [[package]]
 name = "cose"
-version = "0.9.dev8"
-source = { registry = "https://pypi.org/simple" }
+version = "0.9.dev8+x402.1"
+source = { directory = "../../../../../python/vendor/cose" }
 dependencies = [
     { name = "attrs" },
     { name = "cbor2" },
     { name = "certvalidator" },
     { name = "cryptography" },
-    { name = "ecdsa" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/51/1ce23503581575c1ac48911a14ed92ed16b1ec10e1f32e792c7af428d33e/cose-0.9.dev8.tar.gz", hash = "sha256:c48d1edcf7fbc564f4f4ac9d0daa52378ea9d26216e5c4bf4b324883ae5ef880", size = 32839, upload-time = "2021-07-01T21:31:16.526Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/d5/8adf228892da7aafc4893129e08c689465ab0cbabe0e6f582306d6e0d4de/cose-0.9.dev8-py3-none-any.whl", hash = "sha256:f1c3be98e50724e846e3a1d23efe19a150665a4f24917ac8bfbc8e5abb31ccb0", size = 48962, upload-time = "2021-07-01T21:31:15.004Z" },
+
+[package.metadata]
+requires-dist = [
+    { name = "attrs" },
+    { name = "cbor2" },
+    { name = "certvalidator" },
+    { name = "cryptography", specifier = ">=43.0.0" },
 ]
 
 [[package]]
@@ -1009,18 +1012,6 @@ dependencies = [
 requires-dist = [
     { name = "eth-account", specifier = ">=0.13.0" },
     { name = "x402", extras = ["evm", "svm", "tvm", "cardano", "extensions"], editable = "../../../../../python/x402" },
-]
-
-[[package]]
-name = "ecdsa"
-version = "0.19.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/25/ca/8de7744cb3bc966c85430ca2d0fcaeea872507c6a4cf6e007f7fe269ed9d/ecdsa-0.19.2.tar.gz", hash = "sha256:62635b0ac1ca2e027f82122b5b81cb706edc38cd91c63dda28e4f3455a2bf930", size = 202432, upload-time = "2026-03-26T09:58:17.675Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/79/119091c98e2bf49e24ed9f3ae69f816d715d2904aefa6a2baa039a2ba0b0/ecdsa-0.19.2-py2.py3-none-any.whl", hash = "sha256:840f5dc5e375c68f36c1a7a5b9caad28f95daa65185c9253c0c08dd952bb7399", size = 150818, upload-time = "2026-03-26T09:58:15.808Z" },
 ]
 
 [[package]]
@@ -2878,15 +2869,6 @@ wheels = [
 ]
 
 [[package]]
-name = "six"
-version = "1.17.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
-]
-
-[[package]]
 name = "solders"
 version = "0.29.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3082,6 +3064,7 @@ dependencies = [
 [package.optional-dependencies]
 cardano = [
     { name = "cbor2" },
+    { name = "cose" },
     { name = "httpx" },
     { name = "lzstring" },
     { name = "pycardano" },
@@ -3118,6 +3101,7 @@ tvm = [
 [package.metadata]
 requires-dist = [
     { name = "cbor2", marker = "extra == 'cardano'", specifier = ">=5.6.5,<6" },
+    { name = "cose", marker = "extra == 'cardano'", directory = "../../../../../python/vendor/cose" },
     { name = "eth-abi", marker = "extra == 'evm'", specifier = ">=5.0.0" },
     { name = "eth-account", marker = "extra == 'evm'", specifier = ">=0.13.0" },
     { name = "eth-keys", marker = "extra == 'evm'", specifier = ">=0.5.0" },
